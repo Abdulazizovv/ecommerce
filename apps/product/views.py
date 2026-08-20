@@ -28,7 +28,7 @@ class ProductPagination(PageNumberPagination):
 class ProductListAPIView(generics.ListAPIView):
     """Public product list view"""
     queryset = (
-        Product.objects.filter(status='active')
+        Product.objects.filter(status=Product.ProductStatus.AVAILABLE)
         .prefetch_related("images", "tags")
         .select_related("category", "creator")
     )
@@ -62,7 +62,7 @@ class ProductListAPIView(generics.ListAPIView):
 
 class ProductDetailAPIView(generics.RetrieveAPIView):
     """Public product detail view"""
-    queryset = Product.objects.filter(status='active').prefetch_related("images", "tags").select_related("category", "creator")
+    queryset = Product.objects.filter(status=Product.ProductStatus.AVAILABLE).prefetch_related("images", "tags").select_related("category", "creator")
     serializer_class = ProductDetailSerializer
     lookup_field = 'slug'
 
